@@ -1,8 +1,8 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-packages := "codex fish ghostty git npm nvim omniwm pi ssh"
+packages := "codex fish git npm nvim omniwm pi ssh"
 rex_bin := env("HOME") / "Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex"
-rex_themes := "/Applications/Ghostty.app/Contents/Resources/ghostty/themes"
+rex_themes := "https://raw.githubusercontent.com/rose-pine/rex/main/dist"
 
 default:
     @just --list
@@ -43,13 +43,18 @@ etc:
     [ "$(dscl . -read ~ UserShell | cut -d' ' -f2)" = /opt/homebrew/bin/fish ] || chsh -s /opt/homebrew/bin/fish
 
 rex:
-    "{{rex_bin}}" do client.setting.themes.dark.palette value="Rose Pine" 2>/dev/null || { "{{rex_bin}}" do client.theme.import --args '{"path":"{{rex_themes}}/Rose Pine"}' && "{{rex_bin}}" do client.setting.themes.dark.palette value="Rose Pine"; }
-    "{{rex_bin}}" do client.setting.themes.light.palette value="Rose Pine Dawn" 2>/dev/null || { "{{rex_bin}}" do client.theme.import --args '{"path":"{{rex_themes}}/Rose Pine Dawn"}' && "{{rex_bin}}" do client.setting.themes.light.palette value="Rose Pine Dawn"; }
-    "{{rex_bin}}" do client.setting.interface.appearance.scheme value=auto
-    "{{rex_bin}}" do client.setting.terminal.typography.font value="Maple Mono NF CN"
-    "{{rex_bin}}" do client.setting.terminal.typography.size value=14
-    "{{rex_bin}}" do client.setting.terminal.typography.line_height value=24
-    "{{rex_bin}}" do client.setting.terminal.keyboard.option value=sends_alt
+    #!/usr/bin/env bash
+    set -euo pipefail
+    rex="{{rex_bin}}"
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+    "$rex" do client.setting.themes.dark.palette value="Rose Pine" 2>/dev/null || { curl -fsSL -o "$tmp/Rose Pine" "{{rex_themes}}/rose-pine" && "$rex" do client.theme.import --args "{\"path\":\"$tmp/Rose Pine\"}" && "$rex" do client.setting.themes.dark.palette value="Rose Pine"; }
+    "$rex" do client.setting.themes.light.palette value="Rose Pine Dawn" 2>/dev/null || { curl -fsSL -o "$tmp/Rose Pine Dawn" "{{rex_themes}}/rose-pine-dawn" && "$rex" do client.theme.import --args "{\"path\":\"$tmp/Rose Pine Dawn\"}" && "$rex" do client.setting.themes.light.palette value="Rose Pine Dawn"; }
+    "$rex" do client.setting.interface.appearance.scheme value=auto
+    "$rex" do client.setting.terminal.typography.font value="Maple Mono NF CN"
+    "$rex" do client.setting.terminal.typography.size value=14
+    "$rex" do client.setting.terminal.typography.line_height value=24
+    "$rex" do client.setting.terminal.keyboard.option value=sends_alt
 
 check: check-docs
     brew bundle check --file brewfile

@@ -1,6 +1,6 @@
 ---
 name: theme
-description: Where each tool gets Rosé Pine and the rule against overriding it — nvim, the terminal (Rex, Ghostty), fish, pi, Claude Code, Alfred, OmniWM. Load before changing any colour or adding a themed element.
+description: Where each tool gets Rosé Pine and the rule against overriding it — nvim, the terminal (Rex), fish, pi, Claude Code, Alfred, OmniWM. Load before changing any colour or adding a themed element.
 ---
 
 # Theme
@@ -11,7 +11,7 @@ The colour scheme is Rosé Pine everywhere: Main when the system is dark, Dawn w
 
 | Tool | Source | In the repository |
 |---|---|---|
-| Terminal (Rex, Ghostty) | Ghostty's bundled `Rose Pine` and `Rose Pine Dawn` | the two names: in `just rex` and in Ghostty's `config` |
+| Terminal (Rex) | `rose-pine/rex`, imported as `Rose Pine` and `Rose Pine Dawn` | the two names and the download URL, in `just rex` |
 | nvim | `rose-pine/neovim` | one `colorscheme` line in `init.lua` |
 | fish | `rose-pine/fish`, theme `Rosé Pine Auto` | the name, in `functions/__apply_theme.fish` |
 | fish prompt | pure, coloured by `rose-pine/fish` | nothing |
@@ -42,7 +42,6 @@ Each tool follows the system on its own; nothing here switches them.
 | Tool | How it follows |
 |---|---|
 | Rex | `appearance.scheme` is `auto`, with a palette for each side (`docs/rex.md`) |
-| Ghostty | `theme = dark:…,light:…` |
 | nvim | sets `background` from what the terminal reports, and the scheme follows `background` |
 | fish | `__apply_theme` runs when `fish_terminal_color_theme` changes (`docs/fish.md`) |
 | pi | `system` asks the terminal again when it switches (`docs/pi-ui.md`) |

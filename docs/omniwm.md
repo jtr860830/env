@@ -24,7 +24,7 @@ One window fills each screen. Workspaces 1 to 3 live on the built-in display (1 
 
 ### App rules
 
-- **`assignToWorkspace` rules route the terminal to 1** (one rule for Rex, one for Ghostty, its fallback) **and the browser, Search (`com.officecommun.search`), to 2**, but only for an app's first tracked window; later windows open on whatever workspace is active.
+- **`assignToWorkspace` rules route the terminal, Rex, to 1 and the browser, Search (`com.officecommun.search`), to 2**, but only for an app's first tracked window; later windows open on whatever workspace is active.
 - **Everything else tiles on workspace 3.** A last rule with an empty `bundleId`, `titleRegex = ".*"`, `assignToWorkspace = "3"` and `layout = "tile"` sends any app without its own rule there as a full-width column. 3 rather than 5 because it exists with or without the secondary display.
 - **Rules are resolved per setting, by specificity** (a bundle ID counts more than other matchers). A more specific rule wins only for the settings it sets, so the terminal's and Search's rules carry an explicit `assignToWorkspace` and `layout`.
 - **Limits.** A second window of an app becomes a column on the active workspace; send it on with `⌥⇧3`. A window with no title fails the regex and tiles where it opened. A fixed-size window can misbehave under `tile` and then needs its own `layout = "float"` rule. `⌥⇧Space` toggles floating for one window.
@@ -55,8 +55,8 @@ The menu bar item shows neither an icon nor the workspace (`statusBar.showIcon =
 ### Window switcher, Quake, launcher
 
 - **The window switcher is on**: `⌘Tab` cycles the active workspace's windows with thumbnails, `⌥Tab` all workspaces. Thumbnails need Screen Recording and the shortcuts need Input Monitoring. With one window per workspace it mostly duplicates `⌥1-5`; it is kept because the owner likes it.
-- **The Quake terminal is off** because it is not used. It is OmniWM's embedded libghostty and reads Ghostty's config files (`docs/ghostty.md`).
-- **`[launcher]` has no entries**; Alfred launches things. Its `terminal` and Quake's `provider` both name Ghostty and change when Ghostty goes.
+- **The Quake terminal is off** because it is not used. It is OmniWM's embedded libghostty, and its `provider` stays at `ghostty`: the only other choices are `kitty` and `foot`, neither installed. It would read `~/.config/ghostty`, which no longer exists.
+- **`[launcher]` has no entries**; Alfred launches things. Its `terminal` is `terminal`, macOS's Terminal, because OmniWM offers only `ghostty`, `iterm`, `kitty` and `terminal` and not Rex; with no entries it opens nothing.
 - `[keyboardModes]` is empty, and `[island]` and `shellPermissions.services` are untouched.
 
 ### Overview colours

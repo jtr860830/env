@@ -18,10 +18,10 @@ Rex keeps its appearance in macOS defaults (`com.superlogical.rex`) and has no f
 
 | Line | Why |
 |---|---|
-| dark palette `Rose Pine`, light palette `Rose Pine Dawn` | the colour scheme (the `theme` skill). When Rex does not know the name, the recipe imports the theme file from Ghostty's bundle and sets it again, so a second run imports nothing |
+| dark palette `Rose Pine`, light palette `Rose Pine Dawn` | the colour scheme (the `theme` skill). When Rex does not know the name, the recipe downloads the theme file from Rosé Pine's own port, `rose-pine/rex` (`dist/rose-pine`, `dist/rose-pine-dawn`), saves it as `Rose Pine` or `Rose Pine Dawn`, imports it and sets it again, so a second run downloads and imports nothing |
 | `appearance.scheme` `auto` | follow the system's light and dark |
 | font `Maple Mono NF CN`, size 14 | the font used everywhere here |
-| `line_height` 24 | the owner's habit; a percentage, the same as Ghostty's `adjust-cell-height = 24%` |
+| `line_height` 24 | the owner's habit; a percentage |
 | `keyboard.option` `sends_alt` | `⌥hjkl` must reach mini.move in nvim; set outright rather than left to Rex's `automatic` |
 
 Everything else in Rex stays at its default.
@@ -71,4 +71,3 @@ rex kill <label>
 | Rex installed by hand | Rex has a cask: reinstall from it and add it to the `brewfile` |
 | The `xterm-rex` line in `just etc` | `xterm-rex` ships in ncurses |
 | `/usr/local/share/terminfo` in `TERMINFO_DIRS` | the same |
-| Ghostty as the fallback (`docs/ghostty.md`) | Rex has a proper release. `rex_themes` in the `justfile` points into Ghostty's bundle, so give `just rex` another source for the two theme files first |
