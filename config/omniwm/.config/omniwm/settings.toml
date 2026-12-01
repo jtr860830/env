@@ -305,9 +305,13 @@ minWidth = 574.0
 
 [[appRules]]
 assignToWorkspace = "2"
+bundleId = "com.officecommun.search"
+id = "AF930F9C-271B-4A9A-B9BA-3D03DF448E0C"
+layout = "tile"
+
+[[appRules]]
 bundleId = "app.zen-browser.zen"
 id = "1CF39647-F30D-4E76-9686-79B551F1B094"
-layout = "tile"
 minHeight = 495.0
 minWidth = 500.0
 

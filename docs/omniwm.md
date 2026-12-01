@@ -12,7 +12,7 @@ Tiling window manager (cask `omniwm`). `config/omniwm/.config/omniwm/settings.to
 
 ### Layout and workspaces
 
-One window fills each screen. Workspaces 1 to 3 live on the built-in display (1 the terminal, 2 Zen, 3 anything else) and 4 and 5 on the secondary display, and each is shown by its number.
+One window fills each screen. Workspaces 1 to 3 live on the built-in display (1 the terminal, 2 the browser, Search, 3 anything else) and 4 and 5 on the secondary display, and each is shown by its number.
 
 - **Niri with `visibleContainerCount = 1` and `defaultContainerPrimarySpan = 1.0`**, so every column is full width. `⌥.` and `⌥,` cycle a column through ⅓, ½ and ⅔ for a side-by-side view, and `⌥⇧F` toggles full width back.
 - **`edgeGaps = false` and `gaps.size = 8`**; with edge gaps a full-width column is inset on every side once a workspace holds two windows.
@@ -24,9 +24,9 @@ One window fills each screen. Workspaces 1 to 3 live on the built-in display (1 
 
 ### App rules
 
-- **`assignToWorkspace` rules route the terminal to 1** (one rule for Rex, one for Ghostty, its fallback) **and Zen to 2**, but only for an app's first tracked window; later windows open on whatever workspace is active.
+- **`assignToWorkspace` rules route the terminal to 1** (one rule for Rex, one for Ghostty, its fallback) **and the browser, Search (`com.officecommun.search`), to 2**, but only for an app's first tracked window; later windows open on whatever workspace is active.
 - **Everything else tiles on workspace 3.** A last rule with an empty `bundleId`, `titleRegex = ".*"`, `assignToWorkspace = "3"` and `layout = "tile"` sends any app without its own rule there as a full-width column. 3 rather than 5 because it exists with or without the secondary display.
-- **Rules are resolved per setting, by specificity** (a bundle ID counts more than other matchers). A more specific rule wins only for the settings it sets, so the terminal's and Zen's rules carry an explicit `assignToWorkspace` and `layout`.
+- **Rules are resolved per setting, by specificity** (a bundle ID counts more than other matchers). A more specific rule wins only for the settings it sets, so the terminal's and Search's rules carry an explicit `assignToWorkspace` and `layout`.
 - **Limits.** A second window of an app becomes a column on the active workspace; send it on with `⌥⇧3`. A window with no title fails the regex and tiles where it opened. A fixed-size window can misbehave under `tile` and then needs its own `layout = "float"` rule. `⌥⇧Space` toggles floating for one window.
 - **A floating window belongs to the workspace it opened on.** There is no sticky, all-workspaces window: OmniWM workspaces are not macOS Spaces, and app rules cannot say "every workspace". Move a float with `⌥⇧1-3`. Scratchpads are unused, because their assignments last only for the OmniWM process.
 
