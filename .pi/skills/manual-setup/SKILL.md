@@ -11,6 +11,8 @@ Steps `just setup` cannot perform: local UI state, app preferences and licences.
 
 Dock, Finder, key repeat, screenshots, hostname and DNS are not managed. They persist on this machine; a new one sets them by hand.
 
+Set Search as the default web browser (System Settings → Desktop & Dock → Default web browser); OmniWM sends its first window to workspace 2 (`docs/omniwm.md`).
+
 ## OmniWM
 
 Permissions (Accessibility, Input Monitoring, Screen Recording) and Start at Login, see `docs/omniwm.md`. Turn off macOS's three- and four-finger swipes (System Settings → Trackpad → More Gestures), which OmniWM's gestures replace.

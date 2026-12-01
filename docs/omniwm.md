@@ -55,7 +55,7 @@ The menu bar item shows neither an icon nor the workspace (`statusBar.showIcon =
 ### Window switcher, Quake, launcher
 
 - **The window switcher is on**: `⌘Tab` cycles the active workspace's windows with thumbnails, `⌥Tab` all workspaces. Thumbnails need Screen Recording and the shortcuts need Input Monitoring. With one window per workspace it mostly duplicates `⌥1-5`; it is kept because the owner likes it.
-- **The Quake terminal is off** because it is not used. It is OmniWM's embedded libghostty, and its `provider` stays at `ghostty`: the only other choices are `kitty` and `foot`, neither installed. It would read `~/.config/ghostty`, which no longer exists.
+- **The Quake terminal is off** because it is not used. It is OmniWM's embedded libghostty, and its `provider` stays at `ghostty`: the only other choices are `kitty` and `foot`, neither installed.
 - **`[launcher]` has no entries**; Alfred launches things. Its `terminal` is `terminal`, macOS's Terminal, because OmniWM offers only `ghostty`, `iterm`, `kitty` and `terminal` and not Rex; with no entries it opens nothing.
 - `[keyboardModes]` is empty, and `[island]` and `shellPermissions.services` are untouched.
 
