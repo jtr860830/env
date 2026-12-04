@@ -19,7 +19,7 @@ Permissions (Accessibility, Input Monitoring, Screen Recording) and Start at Log
 
 ## Rex
 
-Install by hand into `/Applications` (a preview with no cask yet) and open it once. Then `just link` for the `rex` command, `just etc` for its terminfo entry, and, after switching on Remote Control in Rex's settings under Rex Server, `just rex` for the themes, font, line height and Option key. Delete any theme left over from an earlier setup in Rex's settings; no action does it. Do not run `rex terminfo setup` or `rex skill setup` (`docs/rex.md`).
+`just install` installs it from the `rex-app` cask; open it once. Then `just link` for the `rex` command, `just etc` for its terminfo entry, and, after switching on Remote Control in Rex's settings under Rex Server, `just rex` for the themes, font, line height and Option key. Delete any theme left over from an earlier setup in Rex's settings; no action does it. Do not run `rex terminfo setup` or `rex skill setup` (`docs/rex.md`).
 
 ## pi
 

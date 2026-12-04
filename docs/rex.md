@@ -4,13 +4,13 @@ paths: ["config/ssh/**", "justfile"]
 
 # Rex
 
-Rex is the terminal: a server that owns sessions, windows (tabs) and blocks (panes), and an app that shows them. It is a preview, installed by hand into `/Applications` and updating itself, so it is not in the `brewfile`. Its keys are its defaults: there is no `~/.config/rex/init.lua`.
+Rex is the terminal: a server that owns sessions, windows (tabs) and blocks (panes), and an app that shows them. It comes from the `rex-app` cask in the `brewfile` (the `rex` formula is an unrelated tool); the cask is `auto_updates`, so Rex updates itself and `brew bundle --upgrade` leaves it alone. Its keys are its defaults: there is no `~/.config/rex/init.lua`.
 
 Two of its own setup commands must not be run, because each creates a dot entry in `~`: `rex terminfo setup` writes `~/.terminfo`, and `rex skill setup` writes `~/.agents`. The agent skill is already at `~/.local/share/agents/skills/rex/`.
 
 ## The CLI
 
-`just link` makes `~/.local/bin/rex` a link to the `rex` inside the server's bundle, `~/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex`. `Current` moves with each update, so the link survives them. Without the link `rex` is not found even inside a Rex terminal, because `conf.d/env.fish` writes `PATH` outright. The line is skipped when Rex is not installed.
+`just link` makes `~/.local/bin/rex` a link to the `rex` inside the server's bundle, `~/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex`. `Current` moves with each update, so the link survives them. The cask installs only `Rex.app` and links no command, so this link stays. Without the link `rex` is not found even inside a Rex terminal, because `conf.d/env.fish` writes `PATH` outright. The line is skipped when Rex is not installed.
 
 ## Appearance
 
@@ -68,6 +68,5 @@ rex kill <label>
 
 | Item | Remove when |
 |---|---|
-| Rex installed by hand | Rex has a cask: reinstall from it and add it to the `brewfile` |
 | The `xterm-rex` line in `just etc` | `xterm-rex` ships in ncurses |
 | `/usr/local/share/terminfo` in `TERMINFO_DIRS` | the same |
