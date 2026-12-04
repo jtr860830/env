@@ -19,7 +19,7 @@ The colour scheme is Rosé Pine everywhere: Main when the system is dark, Dawn w
 | Claude Code | its own `auto` theme; no Rosé Pine port, and its `*-ansi` themes take the terminal's colours but are fixed to one side | nothing; `theme: "auto"` in Claude Code's local settings |
 | `ls`, `eza`, other programs | the terminal's sixteen colours | nothing |
 | Alfred | `rose-pine/alfred`, imported by hand | a step in `manual-setup` |
-| OmniWM | two hand-copied values | `borders.color` and `borders.darkColor` in `settings.toml` |
+| OmniWM | two hand-copied values | `borders.color` and `borders.darkColor` in `settings.luau` |
 
 ## The rule
 
