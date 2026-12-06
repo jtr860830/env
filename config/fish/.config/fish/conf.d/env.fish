@@ -21,7 +21,7 @@ set -gx VISUAL nvim
 set -gx MANPAGER 'nvim +Man!'
 set -gx TERMINFO_DIRS /opt/homebrew/opt/ncurses/share/terminfo:/usr/local/share/terminfo
 
-set -gx AGENT_SKILLS_HOME $XDG_DATA_HOME/agents/skills
+set -gx AGENT_SKILLS_HOME $XDG_CONFIG_HOME/pi/skills
 set -gx CARGO_HOME $XDG_DATA_HOME/cargo
 set -gx CARGO_INSTALL_ROOT $HOME/.local
 set -gx CLAUDE_CONFIG_DIR $XDG_CONFIG_HOME/claude

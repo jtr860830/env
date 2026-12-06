@@ -6,7 +6,7 @@ paths: ["config/ssh/**", "justfile"]
 
 Rex is the terminal: a server that owns sessions, windows (tabs) and blocks (panes), and an app that shows them. It comes from the `rex-app` cask in the `brewfile` (the `rex` formula is an unrelated tool); the cask is `auto_updates`, so Rex updates itself and `brew bundle --upgrade` leaves it alone. Its keys are its defaults: there is no `~/.config/rex/init.lua`.
 
-Two of its own setup commands must not be run, because each creates a dot entry in `~`: `rex terminfo setup` writes `~/.terminfo`, and `rex skill setup` writes `~/.agents`. The agent skill is already at `~/.local/share/agents/skills/rex/`.
+Two of its own setup commands must not be run, because each creates a dot entry in `~`: `rex terminfo setup` writes `~/.terminfo`, and `rex skill setup` without `--agent claude` writes `~/.agents`. Each agent keeps its own copy of the skill, because what it gets differs: Claude Code and Codex also get a SessionStart hook, and pi has none. pi's copy is the stub at `~/.config/pi/skills/rex/`, placed by hand, since `rex skill setup --agent pi` writes `~/.agents/skills` whatever `PI_CODING_AGENT_DIR` says. Claude Code's is installed with `rex skill setup --agent claude`, which honours `CLAUDE_CONFIG_DIR`.
 
 ## The CLI
 

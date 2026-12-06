@@ -19,7 +19,7 @@ Permissions (Accessibility, Input Monitoring, Screen Recording) and Start at Log
 
 ## Rex
 
-`just install` installs it from the `rex-app` cask; open it once. Then `just link` for the `rex` command, `just etc` for its terminfo entry, and, after switching on Remote Control in Rex's settings under Rex Server, `just rex` for the themes, font, line height and Option key. Delete any theme left over from an earlier setup in Rex's settings; no action does it. Do not run `rex terminfo setup` or `rex skill setup` (`docs/rex.md`).
+`just install` installs it from the `rex-app` cask; open it once. Then `just link` for the `rex` command, `just etc` for its terminfo entry, and, after switching on Remote Control in Rex's settings under Rex Server, `just rex` for the themes, font, line height and Option key. Delete any theme left over from an earlier setup in Rex's settings; no action does it. Run `rex skill setup --agent claude` for Claude Code's Rex skill and SessionStart hook, and link its terminal-browser skill with `ln -s ../../pi/skills/terminal-browser ~/.config/claude/skills/terminal-browser` once terminal-browser has run (`docs/env.md`). Do not run `rex terminfo setup`, or `rex skill setup` for any other agent (`docs/rex.md`).
 
 ## pi
 
@@ -28,7 +28,7 @@ Hand-set values in `~/.config/pi/settings.json` (why they are local is in `docs/
 - `"shellPath": "/opt/homebrew/bin/bash"`.
 - `"defaultModel": "claude-opus-5-5"`, with `"defaultProvider"` `anthropic` (the API key) or, once that credit has run out, `claude-code` (the subscription). `/model` switches, and pi saves the choice.
 - No `modelThinkingLevels` and no `defaultThinkingLevel`, so every model starts at pi's default `medium` (`docs/pi.md`).
-- `"skills": ["~/.local/share/agents/skills"]`, the one place skills are installed to.
+- No `skills` key: user skills go in `~/.config/pi/skills`, pi's own directory, which it reads by default. Each agent keeps its own skills, since what Rex and terminal-browser install differs per agent; pi's are the Rex stub copied there by hand and terminal-browser's link (`docs/rex.md`, `docs/env.md`).
 - No `theme` key, so pi uses its built-in `system` theme (`docs/pi-ui.md`).
 - `editorPaddingX` and `showHardwareCursor` must not be set: the first is fixed in `extensions/editor.ts`, the second comes from `PI_HARDWARE_CURSOR` in `env.fish`, which a key in the file would override.
 
