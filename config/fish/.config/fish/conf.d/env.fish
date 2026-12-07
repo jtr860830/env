@@ -25,7 +25,6 @@ set -gx AGENT_SKILLS_HOME $XDG_CONFIG_HOME/pi/skills
 set -gx CARGO_HOME $XDG_DATA_HOME/cargo
 set -gx CARGO_INSTALL_ROOT $HOME/.local
 set -gx CLAUDE_CONFIG_DIR $XDG_CONFIG_HOME/claude
-set -gx CLAUDE_CODE_SEND_FEEDBACK 0
 set -gx CODEX_HOME $XDG_CONFIG_HOME/codex
 set -gx GOBIN $HOME/.local/bin
 set -gx GOCACHE $XDG_CACHE_HOME/go-build
