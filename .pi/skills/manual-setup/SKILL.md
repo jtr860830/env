@@ -57,7 +57,7 @@ Auto memory is left at its default, in `~/.config/claude/projects/<cwd>/memory/`
 
 Installed at user scope, recorded so a new machine can be brought to the same state; add or remove freely and update this list:
 
-- Plugins: `codex@openai-codex` (Codex from Claude Code; needs the Codex CLI below), `mattpocock-skills@claude-plugins-official`, `pstack@cursor-plugins`, `hackmd@anthropic-plugin-directory` (brings the HackMD MCP server; `/mcp` to sign in). Built-in plugins are left at their defaults.
+- Plugins: `codex@openai-codex` (Codex from Claude Code; needs the Codex CLI below), `mattpocock-skills@claude-plugins-official`, `pstack@cursor-plugins`, `hackmd@anthropic-plugin-directory` (brings the HackMD MCP server; `/mcp` to sign in). Built-in plugins are left at their defaults, except `cc-plugin-you-should-know@builtin`, off by default and turned on: a side agent that watches longer tasks and surfaces what might be missed above the prompt; it adds nothing to the context and runs in the background on the subscription.
 - Marketplaces beyond the official one: `openai-codex` (openai/codex-plugin-cc), `cursor-plugins` (cursor/plugins), `claude-community` (anthropics/claude-plugins-community) and `cloudflare` (cloudflare/skills), the last two registered only to browse.
 - MCP servers: `ixlabs`, added with `claude mcp add --transport http -s user ixlabs https://labs.iximiuz.com/mcp`.- Skills in `~/.config/claude/skills/`: `rex` from `rex skill setup --agent claude`, and `terminal-browser`, a link made by hand (Rex, above; `docs/env.md`).
 
