@@ -49,6 +49,7 @@ Everything else is left at Claude Code's defaults; tuning it to save tokens cost
 - `permissions.defaultMode: "auto"`: every session starts in auto mode. No `autoMode` section: `/auto-mode-setup` writes a frozen `environment` naming this repo as trusted, which at user scope applies to every project; `claude auto-mode reset -y` removes it.
 - `switchModelsOnFlag: true`: when safeguards flag a message the session continues on another model instead of pausing; they flag ordinary system work as cyber.
 - `theme: "auto"` (the `theme` skill).
+- `syncClaudeAiSkills: false`, `syncClaudeAiPlugins: false` and `disableClaudeAiConnectors: true`: the owner switches between claude.ai accounts, and each account would bring its own skills, plugins and connectors, so what a session has would depend on which account is logged in, and connectors reach that account's private data. The skills, plugins and MCP servers this machine uses are installed locally and listed below.
 - `env.CLAUDE_CODE_EXPERIMENTAL_CODE_MODE = "1"`: Code Mode, in which the model writes JavaScript that makes several tool calls in one `REPL` step. A session started with it resumes only with it on. It sits in `settings.json` rather than `env.fish` so `claude -p` from `pi-claude-code` is unaffected.
 - The SessionStart hook written by `rex skill setup --agent claude` (Rex, above).
 
@@ -58,8 +59,7 @@ Installed at user scope, recorded so a new machine can be brought to the same st
 
 - Plugins: `codex@openai-codex` (Codex from Claude Code; needs the Codex CLI below), `mattpocock-skills@claude-plugins-official`, `pstack@cursor-plugins`, `hackmd@anthropic-plugin-directory` (brings the HackMD MCP server; `/mcp` to sign in). Built-in plugins are left at their defaults.
 - Marketplaces beyond the official one: `openai-codex` (openai/codex-plugin-cc), `cursor-plugins` (cursor/plugins), `claude-community` (anthropics/claude-plugins-community) and `cloudflare` (cloudflare/skills), the last two registered only to browse.
-- MCP servers: `ixlabs`, added with `claude mcp add --transport http -s user ixlabs https://labs.iximiuz.com/mcp`. claude.ai's connectors arrive with the account login.
-- Skills in `~/.config/claude/skills/`: `rex` from `rex skill setup --agent claude`, and `terminal-browser`, a link made by hand (Rex, above; `docs/env.md`).
+- MCP servers: `ixlabs`, added with `claude mcp add --transport http -s user ixlabs https://labs.iximiuz.com/mcp`.- Skills in `~/.config/claude/skills/`: `rex` from `rex skill setup --agent claude`, and `terminal-browser`, a link made by hand (Rex, above; `docs/env.md`).
 
 ## Codex
 
