@@ -11,12 +11,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
       local hint_group = vim.api.nvim_create_augroup("UserLspInlayHints_" .. bufnr, { clear = true })
       vim.api.nvim_create_autocmd("InsertEnter", {
         group = hint_group,
-        buffer = bufnr,
+        buf = bufnr,
         callback = function() vim.lsp.inlay_hint.enable(false, { bufnr = bufnr }) end,
       })
       vim.api.nvim_create_autocmd("InsertLeave", {
         group = hint_group,
-        buffer = bufnr,
+        buf = bufnr,
         callback = function() vim.lsp.inlay_hint.enable(true, { bufnr = bufnr }) end,
       })
     end

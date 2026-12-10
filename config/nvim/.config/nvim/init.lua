@@ -8,6 +8,8 @@ vim.g.loaded_python3_provider = 0
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+vim.o.packlockfile = vim.fn.stdpath "data" .. "/nvim-pack-lock.json"
+
 vim.pack.add({
   "https://github.com/nvim-treesitter/nvim-treesitter",
   "https://github.com/neovim/nvim-lspconfig",

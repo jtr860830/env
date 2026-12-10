@@ -6,8 +6,8 @@ paths: ["config/nvim/**"]
 
 A small hand-written config in `config/nvim/.config/nvim/`, stowed to `~/.config/nvim` file by file, so `~/.config/nvim` itself is a real directory. Edits are live.
 
-- **Plugins come from Neovim 0.12's built-in `vim.pack`**, declared in one `vim.pack.add { … }` near the top of `init.lua` and installed to `~/.local/share/nvim/site/pack/core/opt/`. `{ confirm = false }` lets a headless first run install without asking. `just plugins` runs `vim.pack.update(nil, { force = true })`. A plugin taken out of the list stays on disk until `vim.pack.del { "<name>" }`.
-- **`nvim-pack-lock.json` is deliberately not in the repo** (gitignored): the requirement is latest plugins, not pinned ones, so the lockfile is a real file in `~/.config/nvim`. One that appears inside `config/` came from a probe run with `XDG_CONFIG_HOME` pointed at the repo; delete it.
+- **Plugins come from Neovim 0.12's built-in `vim.pack`**, declared in one `vim.pack.add { … }` near the top of `init.lua` and installed to `~/.local/share/nvim/site/pack/core/opt/`. `{ confirm = false }` lets a headless first run install without asking. `just plugins` runs `vim.pack.update(nil, { force = true })`. A plugin taken out of the list stays on disk until `:packdel <name>`, or `:packdel ++all` for every plugin no longer added.
+- **`packlockfile` puts `nvim-pack-lock.json` in `stdpath("data")`**, beside the plugins it describes, instead of Neovim's default in the config directory: the requirement is latest plugins, not pinned ones, so the lockfile is not part of the config, and with it in the config directory a probe run with `XDG_CONFIG_HOME` pointed at the repo wrote it into `config/`. It must be set before the first `vim.pack` call. A lockfile without its plugins would make a fresh install check out its revisions, which is why it lives and goes with the data directory.
 - **blink.cmp is pinned to `vim.version.range "1.*"`** so vim.pack checks out a release tag, which is what makes blink download its prebuilt Rust fuzzy library; verify with `require("blink.cmp.fuzzy.rust")`.
 - **`rose-pine/neovim` is added with `name = "rose-pine"`**, upstream's own form: vim.pack names a plugin after the last part of its URL, which here would be `neovim`.
 - **mini.nvim's URL is `nvim-mini/mini.nvim`**; the repo moved from `echasnovski`.
@@ -23,7 +23,7 @@ A small hand-written config in `config/nvim/.config/nvim/`, stowed to `~/.config
 
 - **It is hand-written because `cmdheight = 0`.** The owner wants no empty line under the statusline, and with the command line hidden Neovim's own search count and recording message have nowhere to show, so the statusline carries them. `showcmdloc = "statusline"` moves the pending command there for the same reason. `showmode` is left at its default: with no command line `-- INSERT --` is not drawn.
 - **The mode letter's colour is the background Rosé Pine defines for `MiniStatuslineMode*`**, reused as a foreground and read again on `ColorScheme`. The groups exist without mini.statusline's `setup()` because the theme defines them, and `require("mini.statusline").section_mode` supplies the mode's name, so there is no mode table here. mini.statusline is not set up.
-- **The diagnostic counts come from `vim.diagnostic.status()`**, formatted in `lua/diagnostics.lua` (`status.format`) to `● 2 ● 1` with the sign column's own dot, in place of Neovim's default letters and colons.
+- **The diagnostic counts come from `vim.diagnostic.status()`**, formatted in `lua/diagnostics.lua` (`status.format`) to `● 2 ● 1`. Since 0.13 the default already takes the dot from `signs.text` but writes `●:2`; the function is kept for the space.
 - **`<Esc>` is a function**, `nohlsearch` and then a scheduled `redrawstatus`, or the search count lingers. The `<cmd>nohlsearch<Bar>redrawstatus<CR>` form leaves `~@<fd>` in the statusline.
 - **LSP loading progress is not shown.** Nothing here listens for `LspProgress`. Neovim's default statusline would not show it either: its `vim.ui.progress_status()` tracks `Progress` events, which the LSP client does not emit.
 
@@ -65,7 +65,9 @@ Configs in `lsp/<name>.lua` are deep-merged with the one nvim-lspconfig ships, s
 
 Nothing here configures them. nvim-lspconfig's `gopls` config turns them on, and `lua_ls`, `basedpyright` and `clangd` send them unasked; `bashls` and `yamlls` have none. They layer `@lsp.type.*` groups over treesitter highlighting, and Rosé Pine defines those groups.
 
-#### Neovim 0.12 API
+#### Neovim 0.12 and 0.13 API
+
+- `nvim_create_autocmd`'s buffer key is `buf`; `buffer` is deprecated since 0.13.
 
 - `client:supports_method "textDocument/inlayHint"`, with a colon.
 - `[d`, `]d` and `<C-w>d` are default mappings; do not re-map them. `<leader>cd` stays only as a `+code` shortcut.
@@ -148,7 +150,7 @@ I=$(mktemp -d); mkdir -p $I/config; ln -s "$(git rev-parse --show-toplevel)/conf
 env XDG_CONFIG_HOME=$I/config XDG_DATA_HOME=$I/data XDG_STATE_HOME=$I/state XDG_CACHE_HOME=$I/cache nvim --headless <file> -c '...' -c qa
 ```
 
-The first run installs every plugin and parser into `$I/data`, and writes `nvim-pack-lock.json` through the link into the repo; delete it afterwards. Confirm which file won with `vim.api.nvim_get_runtime_file("lua/lsp.lua", true)`.
+The first run installs every plugin, parser and the lockfile into `$I/data`. Confirm which file won with `vim.api.nvim_get_runtime_file("lua/lsp.lua", true)`.
 
 To see the screen, run nvim in a Rex session of its own and read it with `rex capture` (`docs/rex.md`).
 
