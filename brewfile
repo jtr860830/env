@@ -107,6 +107,7 @@ cask "slack"
 cask "tailscale-app"
 cask "telegram"
 cask "terminal-browser"
+cask "vmpal"
 cask "zed"
 cask "zen"
 
