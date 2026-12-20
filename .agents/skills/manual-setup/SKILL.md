@@ -36,7 +36,7 @@ Then:
 
 - Log in with `/login anthropic` (API key) and `/login openai` (Sign in with ChatGPT).
 - Packages, recorded in that file's `packages` list by `pi install`: `https://github.com/earendil-works/pi-claude-code` (needs `claude auth login` done in Claude Code) and `npm:pi-web-access` (no key).
-- `/trust` once in this repo so `.pi/` loads, including for subagent children; the decision lives in `~/.config/pi/trust.json`.
+- `/trust` once in this repo so the skills in `.agents/skills/` load, including for subagent children; the decision lives in `~/.config/pi/trust.json`.
 
 ## Claude Code
 

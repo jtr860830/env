@@ -23,7 +23,7 @@ def glob_regex(glob):
 
 
 docs = sorted(Path("docs").glob("*.md"))
-sources = [Path("AGENTS.md"), Path("README.md"), *docs, *Path(".pi/skills").rglob("*.md")]
+sources = [Path("AGENTS.md"), Path("README.md"), *docs, *Path(".agents/skills").rglob("*.md")]
 errors = []
 references = re.compile(r"(?<![\w./-])docs/[\w.-]+\.md\b")
 for source in sources:
@@ -33,7 +33,7 @@ for source in sources:
                 errors.append(f"{source}:{number}: missing documentation: {match[0]}")
 agents = Path("AGENTS.md").read_text()
 index = {}
-table = re.search(r"^\| File \| Loads when editing \| Covers \|\n\|[-| ]+\|\n((?:\|[^\n]*\n)+)", agents, re.M)
+table = re.search(r"^\| File \| Open before touching \| Covers \|\n\|[-| ]+\|\n((?:\|[^\n]*\n)+)", agents, re.M)
 if table:
     for row in table[1].splitlines():
         cells = row.split("|", 3)

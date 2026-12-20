@@ -47,4 +47,4 @@ To add a tool's configuration, create `config/<tool>/` with the file at its path
 
 ## Not automated
 
-App licences and preferences — Alfred, macOS system settings — are set by hand, and so is installing Rex, the terminal, which has no Homebrew cask yet; see `.pi/skills/manual-setup/SKILL.md`.
+App licences and preferences — Alfred, macOS system settings — are set by hand, and so is installing Rex, the terminal, which has no Homebrew cask yet; see `.agents/skills/manual-setup/SKILL.md`.
