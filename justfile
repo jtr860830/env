@@ -1,6 +1,6 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-packages := "codex fish git npm nvim omniwm pi ssh"
+packages := "codex fish git npm nvim omniwm ssh"
 rex_bin := env("HOME") / "Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex"
 rex_themes := "https://raw.githubusercontent.com/rose-pine/rex/main/dist"
 
