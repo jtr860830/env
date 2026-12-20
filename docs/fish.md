@@ -64,6 +64,8 @@ The call to `__apply_theme` in `config.fish` is required: a file in `functions/`
 
 fish's vi cursors are its defaults: a bar in insert, a block in default and visual, an underline in replace. With the same prompt symbol in every mode they are the only sign of the mode.
 
+`fish_cursor_external line` gives a program started from fish a bar cursor; unset, it takes the block of `fish_cursor_default`. It matters for programs that set no shape of their own, such as REPLs: one that shows a cursor is nearly always waiting for input, and one with modes sets its own.
+
 ## Functions
 
 `vi` and `vim` are fish functions (`--wraps nvim`); without them `vim` opens Apple's unconfigured Vim. Functions apply only where fish runs the command, which is accepted: `EDITOR` and git's `core.editor` already name `nvim`. `ls`, `rm` and `wget` work the same way, the last for its HSTS file (`docs/env.md`).
