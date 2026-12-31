@@ -38,6 +38,7 @@ brew "jq"
 brew "just"
 brew "k6"
 brew "kind"
+brew "krunkit"
 brew "kubernetes-cli"
 brew "lima"
 brew "llvm", link: true
