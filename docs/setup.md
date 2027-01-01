@@ -10,7 +10,7 @@ With the required `stow --no-folding` rule in `AGENTS.md`, every directory under
 
 ## System Files
 
-`just etc` owns three files under `/etc`: `/etc/shells` gains `/opt/homebrew/bin/fish` (`chsh` refuses a shell not listed there); `/etc/pam.d/sudo_local` gets `pam_tid.so`, so Touch ID works for sudo (that one line is enough in Rex; inside tmux it would also need `pam-reattach`); `/etc/homebrew/brew.env` sets `HOMEBREW_CACHE` and `HOMEBREW_XDG_CONFIG_HOME` (`docs/homebrew.md`). When Rex is installed it also compiles the `xterm-rex` terminfo entry into `/usr/local/share/terminfo` (`docs/rex.md`).
+`just etc` owns three files under `/etc`: `/etc/shells` gains `/opt/homebrew/bin/fish` (`chsh` refuses a shell not listed there); `/etc/pam.d/sudo_local` gets `pam_tid.so`, so Touch ID works for sudo (that one line is enough in Rex; inside tmux it would also need `pam-reattach`); `/etc/homebrew/brew.env` sets `HOMEBREW_CACHE`, `HOMEBREW_UPGRADE_GREEDY` and `HOMEBREW_XDG_CONFIG_HOME` (`docs/homebrew.md`). When Rex is installed it also compiles the `xterm-rex` terminfo entry into `/usr/local/share/terminfo` (`docs/rex.md`).
 
 ## Documents and Skills
 
